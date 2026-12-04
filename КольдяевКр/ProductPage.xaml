@@ -41,9 +41,15 @@
                     <TextBlock> от 15% и более</TextBlock>
                 </ComboBox>
             </StackPanel>
+            <Button Name="ViewOrderBtn" Content="Просмотр заказа" Visibility="Collapsed" Margin="10" Height="30" Click="ViewOrderBtn_Click"></Button>
         </WrapPanel>
 
         <ListView Name="ProductListView" Grid.Row="3">
+            <ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Добавить к заказу" Click="MenuAddToOrder_Click"></MenuItem>
+                </ContextMenu>
+            </ListView.ContextMenu>
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Grid>

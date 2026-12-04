@@ -52,29 +52,52 @@ namespace КольдяевКр
             }
             
 
-            User user = Koldyaev41Entities1.GetContext().User.ToList().Find(p => p.UserLogin == login && p.UserPassword == password);
-       
+            User user = Koldyaev41Entities2.GetContext().User.ToList().Find(p => p.UserLogin == login && p.UserPassword == password);
 
 
-            if ((user != null) && (captS == capt))
+
+            if ((user != null))
             {
-                Manager.MainFrame.Navigate(new ProductPage(user));
-                LoginTB.Text = "";
-                PassTB.Text = "";
+                if ((CaptTB.Visibility == Visibility.Hidden) || (captS == capt))
+                {
+                    Manager.MainFrame.Navigate(new ProductPage(user));
+                    LoginTB.Text = "";
+                    PassTB.Text = "";
+                    CaptTB.Text = "";
+                    CaptTB.Visibility = Visibility.Hidden;
+                    StackCP.Visibility = Visibility.Hidden;
+                }
+                else
+                {
+                    MessageBox.Show("Введены неверные данные");
+                    LoginBtn.IsEnabled = false;
+                    CaptTB.Visibility = Visibility.Visible;
+                    StackCP.Visibility = Visibility.Visible;
+                    UpdateCapt();
+                    CaptTB.Text = "";
+                    await Task.Delay(TimeSpan.FromSeconds(7));
+                    LoginBtn.IsEnabled = true;
+                    
+                }
+            }
+            else if((captS != capt))
+            {
+                MessageBox.Show("Введены неверные данные");
+                CaptTB.Visibility = Visibility.Visible;
+                StackCP.Visibility = Visibility.Visible;
+                LoginBtn.IsEnabled = false;
+                await Task.Delay(TimeSpan.FromSeconds(7));
+                LoginBtn.IsEnabled = true;
+                UpdateCapt();
                 CaptTB.Text = "";
-                CaptTB.Visibility = Visibility.Hidden;
-                StackCP.Visibility = Visibility.Hidden;
             }
             else
             {
                 MessageBox.Show("Введены неверные данные");
-                LoginBtn.IsEnabled = false;
                 CaptTB.Visibility = Visibility.Visible;
                 StackCP.Visibility = Visibility.Visible;
+          
                 UpdateCapt();
-                CaptTB.Text = "";
-                await Task.Delay(TimeSpan.FromSeconds(7));
-                LoginBtn.IsEnabled = true;
             }
 
 
@@ -86,6 +109,9 @@ namespace КольдяевКр
             Manager.MainFrame.Navigate(new ProductPage(null));
             CaptTB.Visibility = Visibility.Hidden;
             StackCP.Visibility = Visibility.Hidden;
+            LoginTB.Text = "";
+            PassTB.Text = "";
+            CaptTB.Text = "";
         }
     }
 }

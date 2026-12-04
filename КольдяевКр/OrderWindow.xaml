@@ -1,0 +1,95 @@
+﻿<Window x:Class="КольдяевКр.OrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказ" Height="650" Width="870" FontFamily="Comic Sans MS" FontSize="18"
+        WindowStartupLocation="CenterOwner">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="45"></RowDefinition>
+            <RowDefinition Height="45"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="28"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="28"></RowDefinition>
+            <RowDefinition Height="28"></RowDefinition>
+            <RowDefinition Height="40"></RowDefinition>
+            <RowDefinition Height="50"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Дата формирования заказа" Grid.Row="0" Grid.Column="0" TextWrapping="Wrap"></TextBlock>
+        <DatePicker Name="OrderDP" Grid.Row="0" Grid.Column="1" IsEnabled="False"></DatePicker>
+
+        <TextBlock Text="Дата доставки заказа" Grid.Row="1" Grid.Column="0" TextWrapping="Wrap"></TextBlock>
+        <DatePicker Name="DeliveryDP" Grid.Row="1" Grid.Column="1" IsEnabled="False"></DatePicker>
+
+    
+        <TextBlock Name="ClientLabelTB" Text="ФИО клиента" Grid.Row="2" Grid.Column="0"></TextBlock>
+        <TextBlock Name="ClientTB" Grid.Row="2" Grid.Column="1"></TextBlock>
+
+        <TextBlock Text="Номер заказа" Grid.Row="3" Grid.Column="0"></TextBlock>
+        <TextBlock Name="TBOrderID" Grid.Row="3" Grid.Column="1"></TextBlock>
+
+        <ListView Name="ShoeListView" Grid.Row="4" Grid.ColumnSpan="2"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180"></ColumnDefinition>
+                            <ColumnDefinition Width="450"></ColumnDefinition>
+                            <ColumnDefinition Width="150"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+
+                        <Image Grid.Column="0" Width="170" Height="130" Stretch="Uniform"
+                               Source="{Binding Product.ProductPhoto}"></Image>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="{Binding Product.ProductName}" FontWeight="Bold" FontSize="13"></TextBlock>
+                            <TextBlock Text="{Binding Product.ProductDescription}" FontSize="13" TextWrapping="Wrap"></TextBlock>
+                            <TextBlock Text="{Binding Product.ProductManufacturer}" FontSize="13"></TextBlock>
+                            <TextBlock Text="{Binding Product.ProductCost, StringFormat={}{0:0} рублей}" FontSize="13"></TextBlock>
+                            <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                                <Button Content="-" Width="30" Height="35" Click="BtnMinus_Click"></Button>
+                               
+                                <TextBlock Text="{Binding Quantity}" FontSize="26" Margin="8,0,8,0"></TextBlock>
+                                <Button Content="+" Width="30" Height="35" Click="BtnPlus_Click"></Button>
+                                <Button Content="Удалить" Width="90" Height="35" Margin="15,0,0,0" Click="BtnDelete_Click"></Button>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                            <TextBlock Text="Скидка" FontSize="13"></TextBlock>
+                            <TextBlock Text="{Binding Product.ProductDiscountAmount, StringFormat={}{0} %}" FontSize="22"></TextBlock>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <TextBlock Text="Сумма заказа" Grid.Row="5" Grid.Column="0"></TextBlock>
+        <TextBlock Name="SumTB" Grid.Row="5" Grid.Column="1"></TextBlock>
+
+        <TextBlock Text="Скидка заказа" Grid.Row="6" Grid.Column="0"></TextBlock>
+        <TextBlock Name="DiscountTB" Grid.Row="6" Grid.Column="1"></TextBlock>
+
+        <TextBlock Text="Пункт выдачи" Grid.Row="7" Grid.Column="0"></TextBlock>
+        <ComboBox Name="PickupCombo" Grid.Row="7" Grid.Column="1">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding PickUpPointIndex}" Margin="0,0,8,0"></TextBlock>
+                        <TextBlock Text="{Binding City}" Margin="0,0,8,0"></TextBlock>
+                        <TextBlock Text="{Binding Street}" Margin="0,0,8,0"></TextBlock>
+                        <TextBlock Text="{Binding House}"></TextBlock>
+                    </StackPanel>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <Button Name="SaveBtn" Content="Сохранить" Grid.Row="8" Grid.Column="1" Width="220" Height="38" Click="SaveBtn_Click"></Button>
+    </Grid>
+</Window>

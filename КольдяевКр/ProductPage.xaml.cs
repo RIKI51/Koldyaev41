@@ -20,9 +20,14 @@ namespace КольдяевКр
     /// </summary>
     public partial class ProductPage : Page
     {
+        private readonly List<OrderProduct> selectedOrderProducts = new List<OrderProduct>();
+        private readonly List<Product> selectedProducts = new List<Product>();
+        private readonly User currentUser;
+
         public ProductPage(User user)
         {
             InitializeComponent();
+            currentUser = user;
 
             if (user != null)
             {
@@ -47,7 +52,7 @@ namespace КольдяевКр
                 RoleTB.Text = "Гость";
             }
 
-            var currentProduct = Koldyaev41Entities1.GetContext().Product.ToList();
+            var currentProduct = Koldyaev41Entities2.GetContext().Product.ToList();
             ProductListView.ItemsSource = currentProduct;
 
             
@@ -59,7 +64,7 @@ namespace КольдяевКр
         
         public void UpdateProduct()
         {
-            var currentProduct = Koldyaev41Entities1.GetContext().Product.ToList();
+            var currentProduct = Koldyaev41Entities2.GetContext().Product.ToList();
 
             int totalCount = currentProduct.Count;
 
@@ -120,6 +125,40 @@ namespace КольдяевКр
         private void RButtonDown_Checked(object sender, RoutedEventArgs e)
         {
             UpdateProduct();
+        }
+        private void MenuAddToOrder_Click(object sender, RoutedEventArgs e)
+        {
+            var product = ProductListView.SelectedItem as Product;
+            if (product == null)
+                return;
+
+            var orderProduct = selectedOrderProducts.FirstOrDefault(p => p.ProductArticleNumber == product.ProductArticleNumber);
+            if (orderProduct != null)
+            {
+                orderProduct.Amount++;
+            }
+            else
+            {
+                selectedOrderProducts.Add(new OrderProduct { ProductArticleNumber = product.ProductArticleNumber, Amount = 1 });
+                selectedProducts.Add(product);
+            }
+
+            UpdateOrderButton();
+        }
+
+        private void ViewOrderBtn_Click(object sender, RoutedEventArgs e)
+        {
+            string fio = currentUser == null
+                ? ""
+                : currentUser.UserSurname + " " + currentUser.UserName + " " + currentUser.UserPatronymic;
+
+            new OrderWindow(selectedOrderProducts, selectedProducts, fio, currentUser?.UserID).ShowDialog();
+            UpdateOrderButton();
+        }
+
+        private void UpdateOrderButton()
+        {
+            ViewOrderBtn.Visibility = selectedProducts.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         }
     }
 }
