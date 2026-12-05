@@ -41,7 +41,7 @@
                     <TextBlock> от 15% и более</TextBlock>
                 </ComboBox>
             </StackPanel>
-            <Button Name="ViewOrderBtn" Content="Просмотр заказа" Visibility="Collapsed" Margin="10" Height="30" Click="ViewOrderBtn_Click"></Button>
+            <Button Name="ViewOrderBtn" Content="Корзина" Visibility="Collapsed" Margin="10" Height="30" Click="ViewOrderBtn_Click"></Button>
         </WrapPanel>
 
         <ListView Name="ProductListView" Grid.Row="3">
